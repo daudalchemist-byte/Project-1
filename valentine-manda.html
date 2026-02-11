@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Manda 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #f9d5d3, #fbe9e7, #fce4ec, #f8bbd0);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #4a2c2a;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.25);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    animation: fadeUp 1.2s ease;
+}
+
+h2 {
+    font-weight: 300;
+    margin-bottom: 25px;
+    animation: fadeUp 1.5s ease;
+}
+
+p {
+    margin-bottom: 30px;
+    font-size: 1rem;
+    line-height: 1.6;
+    animation: fadeUp 2s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: #d81b60;
+    color: white;
+}
+
+.no {
+    background: #f8bbd0;
+    color: #4a2c2a;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+}
+
+.popup.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    font-size: 18px;
+}
+
+.heart {
+    position: fixed;
+    color: rgba(216,27,96,0.5);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>For Manda 💌</h1>
+    <h2>Happy Valentine’s Day</h2>
+    <p>
+        Manda, you make ordinary days feel magical.
+        Thank you for being you.
+    </p>
+
+    <h3>Will you be my Valentine?</h3>
+
+    <button class="yes" onclick="sayYes()">Yes, always 💖</button>
+    <button class="no" onmouseover="moveButton(this)">No...</button>
+</div>
+
+<div class="popup" id="popup">
+    You just made my heart the happiest.
+</div>
+
+<div class="music-control" onclick="toggleMusic()" id="musicBtn">
+    🔊
+</div>
+
+<audio id="bg-music" src="laufey-valentine.mp3"></audio>
+
+<script>
+const music = document.getElementById("bg-music");
+const popup = document.getElementById("popup");
+const musicBtn = document.getElementById("musicBtn");
+
+music.volume = 0.3;
+
+function sayYes() {
+    popup.classList.add("active");
+    music.play();
+    createHearts(20);
+}
+
+function moveButton(button) {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        musicBtn.innerHTML = "🔊";
+    } else {
+        music.pause();
+        musicBtn.innerHTML = "🔈";
+    }
+}
+
+function createHearts(number) {
+    for (let i = 0; i < number; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+}
+</script>
+
+</body>
+</html>
